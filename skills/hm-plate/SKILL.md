@@ -35,7 +35,7 @@ four lines, then stop:
 
 1. the user's goal, in their words.
 2. what changed (files, and the behavior a person can observe).
-3. the palate, plus the defaults taste removed.
+3. the palate, the principles that changed a decision, and the defaults taste removed.
 4. what you ran: test command, screenshot paths, or the capture gap you already stated in taste.
 
 plate is the phase that may call the task done. the four lines are that call.

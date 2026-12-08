@@ -14,15 +14,19 @@ the smallest plan that can satisfy the three mise bullets. this phase writes the
 
 ## inputs
 
-the mise bullets, `TASTE.md`, and the active palate. if mise did not run, do it before this.
+the mise bullets, `TASTE.md`, the active palate, and `principles/data-first/SKILL.md`, `principles/subtract-first/SKILL.md`, `principles/boring-defaults/SKILL.md`. read `principles/boundary-types/SKILL.md` and `principles/failure-modes/SKILL.md` when the change crosses a boundary or calls out. read `patterns/rfc-when.md` and, if it matches, write that page in the reply before the plan. if mise did not run, do it before this.
 
 ## plan
 
-write these four blocks. keep names that already exist in the repo.
+write these blocks. keep names that already exist in the repo.
 
 ```
 model
 - TypeName: field, field
+- states: a -> b
+
+principles
+- name: the decision it changed
 
 tree
 - path/to/file: the one reason it exists
@@ -36,7 +40,8 @@ dependencies
 
 rules for the blocks:
 
-- the model holds only fields the task reads or writes. optional fields need a reason in four words.
+- the model comes before the tree. it holds only fields the task reads or writes, plus the legal states. optional fields need a reason in four words.
+- `principles` lists only rules that changed this plan. `data-first` and `subtract-first` are on the list, or you write why they did not apply.
 - the tree prefers edits to existing files. a new file needs a noun-sized reason. two new files that only call each other collapse into one.
 - one function with one caller stays inline at the call site. do not plan a wrapper, factory, manager, or context for it.
 - `dependencies` is `none`, or one package name plus the sentence "replaces more than 50 lines we would own" or "already imported by <file>". a package that is not already in the manifest fails the second test unless the first is true.

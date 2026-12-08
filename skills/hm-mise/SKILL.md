@@ -16,8 +16,9 @@ mise en place. read first. edit nothing in this phase, including formatters.
 
 1. Resolve this file's real path. follow symlinks.
 2. Plugin root: nearest ancestor that contains `TASTE.md`.
-3. Read `TASTE.md` and `palates/<palate>.md`.
+3. Read `PHILOSOPHY.md`, `TASTE.md`, and `principles/own-the-problem/SKILL.md`.
 4. Palate: `<workspace>/.hmstack/config.json` field `palate`. if the file is missing, use the palate `/hm-mode` already chose. if you are here alone, pick `editorial-minimal` for screens, `tactile-craft` for tools, `lean-backend` for server work, and say which.
+5. Read `palates/<palate>.md`.
 
 ## read
 
@@ -31,6 +32,13 @@ search the workspace before claiming a convention. open the files, do not infer 
 
 if a pattern is not in those files, say it is absent. do not invent a parallel style beside a live one.
 
+## problem
+
+before the bullets, write two lines from `own-the-problem`:
+
+- problem: one sentence, in the user's words when they gave them.
+- not code: the non-code or smaller path you rejected, and why. if you did not reject it, stop and do that instead.
+
 ## target
 
 stop and write exactly three bullets:
@@ -41,4 +49,4 @@ stop and write exactly three bullets:
 
 ## gate
 
-the next phase does not start until those three bullets are in the reply. a third bullet that says "run tsc" as the only check fails this phase when the task has a screen. name how the screen will be looked at.
+the next phase does not start until the problem lines and those three bullets are in the reply. a third bullet that says "run tsc" as the only check fails this phase when the task has a screen. name how the screen will be looked at.

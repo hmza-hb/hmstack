@@ -1,0 +1,11 @@
+{
+  "name": "hamza-default",
+  "principles": [
+    "own-the-problem",
+    "data-first",
+    "subtract-first",
+    "boundary-types",
+    "failure-modes",
+    "boring-defaults"
+  ]
+}
