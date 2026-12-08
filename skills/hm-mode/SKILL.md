@@ -16,10 +16,11 @@ router. classify, select the palate, then run the phases in order. implementatio
 
 1. Resolve this file's real path. follow symlinks.
 2. The plugin root is the nearest ancestor that contains `TASTE.md`.
-3. Read `TASTE.md`.
-4. Read `<workspace>/.hmstack/config.json`. its `palate` field wins.
-5. If that file is missing, pick from the table below and say the choice in one line.
-6. Read `palates/<palate>.md` from the plugin root. a fullstack task reads both palates named below.
+3. Read `PHILOSOPHY.md`, `TASTE.md`, and `ANTI.md`.
+4. Read `<workspace>/.hmstack/config.json`. its `palate` field wins. its `principles` array is the set you will cite. if `principles` is missing, use `profile` (default `hamza-default`) and read `profiles/<profile>.json`.
+5. Read each `principles/<name>/SKILL.md` named by that list.
+6. If the config file is missing, pick a palate from the table below and say the choice in one line. principles fall back to `profiles/hamza-default.json`.
+7. Read `palates/<palate>.md` from the plugin root. a fullstack task reads both palates named below.
 
 ## classify
 
@@ -53,11 +54,11 @@ unslop class: follow `../unslop/SKILL.md`, then the diff section of `../hm-taste
 
 ## gates
 
-- mise ends with exactly three bullets, and no file has been edited yet.
-- prep lists every new file. cook does not add a file that list omitted without revising the list first.
+- mise states the problem, one non-code alternative, and exactly three bullets. no file has been edited yet.
+- prep lists the data model before the tree, names which principles apply, and lists every new file. cook does not add a file that list omitted without revising the list first.
 - taste for ui work cites a screenshot path, or names the substitute and why no browser was available.
-- taste names at least two defaults it removed, or quotes the lines it checked and kept.
-- plate is the only phase that says the task is done.
+- taste names at least two defaults it removed, or quotes the lines it checked and kept, and checks the diff against `ANTI.md`.
+- plate cites the principles that changed a decision. plate is the only phase that says the task is done.
 
 ## reply
 

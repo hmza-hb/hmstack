@@ -11,7 +11,7 @@ disable-model-invocation: true
 
 write the plan. nothing beside the plan. if a file is missing from the prep tree, add it to that tree in one line, then create it.
 
-read `TASTE.md` and the active `palates/<name>.md` before the first edit. repo patterns from mise beat a palate token when both style the same element. the palate fills gaps. it does not repaint the product.
+read `TASTE.md`, the active `palates/<name>.md`, and each principle named in the prep block before the first edit. when you refuse a dependency, a file, or a wrapper, name the principle. repo patterns from mise beat a palate token when both style the same element. the palate fills gaps. it does not repaint the product.
 
 ## ui
 

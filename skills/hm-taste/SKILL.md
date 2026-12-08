@@ -30,7 +30,8 @@ write the screenshot paths in the reply.
 1. Read `git diff` and the untracked files, line by line.
 2. Mark defaults: a generic name (`data`, `item`, `handleClick` with no domain), an unused prop, a one-caller wrapper, a color or radius off the palate, vague copy, a dead style, a comment that restates the code, a swallowed error.
 3. Fix at least two when two exist. if fewer than two exist, quote the lines you suspected and why they stayed.
-4. Read the diff again after the fixes. the second read is part of the phase.
+4. Check the same diff against `ANTI.md`. fix every hit, or quote the line and say why it stays.
+5. Read the diff again after the fixes. the second read is part of the phase.
 
 ## gate
 

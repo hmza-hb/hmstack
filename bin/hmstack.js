@@ -29,10 +29,11 @@ function helpText() {
   return `hmstack — taste for coding agents
 
 usage
-  hmstack init [--palate <name>] [--force]
+  hmstack init [--palate <name>] [--profile <name>] [--force]
   hmstack install (--claude | --cursor) [--global] [--force]
 
 init writes .hmstack/config.json in the current directory.
+the default profile is hamza-default.
 install --claude symlinks this repo to .claude/skills/hmstack.
 install --cursor symlinks each skill into .cursor/skills/.
 --global installs for your user instead of the current repo.
@@ -41,6 +42,9 @@ target lives outside that folder, so --cursor --global copies.
 
 palates
   ${palateNames().join('\n  ')}
+
+profiles
+  ${profileNames().join('\n  ')}
 `;
 }
 
@@ -58,6 +62,11 @@ function parseArgs(argv) {
       if (!value || value.startsWith('-')) fail('--palate needs a name');
       args.palate = value;
       i += 1;
+    } else if (token === '--profile') {
+      const value = argv[i + 1];
+      if (!value || value.startsWith('-')) fail('--profile needs a name');
+      args.profile = value;
+      i += 1;
     } else if (token.startsWith('-')) fail(`unknown flag ${token}`);
     else args._.push(token);
   }
@@ -71,6 +80,34 @@ function palateNames() {
     .filter((name) => name.endsWith('.md'))
     .map((name) => name.slice(0, -3))
     .sort();
+}
+
+function profileNames() {
+  const dir = path.join(pluginRoot(), 'profiles');
+  return fs
+    .readdirSync(dir)
+    .filter((name) => name.endsWith('.json'))
+    .map((name) => name.slice(0, -5))
+    .sort();
+}
+
+function profilePrinciples(name) {
+  const file = path.join(pluginRoot(), 'profiles', `${name}.json`);
+  let data;
+  try {
+    data = JSON.parse(fs.readFileSync(file, 'utf8'));
+  } catch (error) {
+    if (error.code === 'ENOENT') fail(`unknown profile ${name}. known: ${profileNames().join(', ')}`);
+    throw error;
+  }
+  if (!Array.isArray(data.principles) || data.principles.length === 0) {
+    fail(`profile ${name} has no principles`);
+  }
+  for (const principle of data.principles) {
+    const skill = path.join(pluginRoot(), 'principles', principle, 'SKILL.md');
+    if (!fs.existsSync(skill)) fail(`profile ${name} lists missing principle ${principle}`);
+  }
+  return data.principles;
 }
 
 function skillNames() {
@@ -142,28 +179,34 @@ function copyPlugin(dest, force) {
   say('reload the cursor window.');
 }
 
-function writeConfig(file, palate) {
-  const body = `${JSON.stringify({ version: 1, palate }, null, 2)}\n`;
+function writeConfig(file, palate, profile) {
+  const principles = profilePrinciples(profile);
+  const body = `${JSON.stringify({ version: 1, palate, profile, principles }, null, 2)}\n`;
   fs.mkdirSync(path.dirname(file), { recursive: true });
   fs.writeFileSync(file, body);
   say(`wrote ${file}`);
   say(`palate: ${palate}`);
+  say(`profile: ${profile}`);
 }
 
 function init(args) {
   if (args.claude || args.cursor || args.global) {
-    fail('init takes --palate and --force');
+    fail('init takes --palate, --profile, and --force');
   }
   const names = palateNames();
   const palate = args.palate || 'editorial-minimal';
   if (!names.includes(palate)) {
     fail(`unknown palate ${palate}. known: ${names.join(', ')}`);
   }
+  const profile = args.profile || 'hamza-default';
+  if (!profileNames().includes(profile)) {
+    fail(`unknown profile ${profile}. known: ${profileNames().join(', ')}`);
+  }
   const file = path.join(process.cwd(), '.hmstack', 'config.json');
   if (exists(file) && !args.force) {
     fail(`refusing to replace ${file}. pass --force`);
   }
-  writeConfig(file, palate);
+  writeConfig(file, palate, profile);
 }
 
 function claudeDest(global) {
@@ -192,7 +235,7 @@ function installCursor(args) {
 }
 
 function install(args) {
-  if (args.palate) fail('install does not take --palate. set it with init');
+  if (args.palate || args.profile) fail('install does not take --palate or --profile. set them with init');
   if (!args.claude && !args.cursor) fail('install needs --claude, --cursor, or both');
   if (!args.global && insidePlugin(process.cwd())) {
     fail('run install from the project you want to season, or pass --global');

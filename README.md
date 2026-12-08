@@ -13,14 +13,14 @@ made by hamza hafeez ([@hmza-hb](https://github.com/hmza-hb)). [hmstack](https:/
 from a checkout of this repo, point the cli at the project you want seasoned:
 
 ```bash
-node /path/to/hmstack/bin/hmstack.js init --palate editorial-minimal
+node /path/to/hmstack/bin/hmstack.js init --palate editorial-minimal --profile hamza-default
 node /path/to/hmstack/bin/hmstack.js install --claude
 node /path/to/hmstack/bin/hmstack.js install --cursor
 ```
 
 `package.json` exposes the same binary as `hmstack`, so a published or `npm link`ed checkout is `npx hmstack init`, `npx hmstack install --claude`, and `npx hmstack install --cursor`.
 
-`init` writes `.hmstack/config.json` in the current directory. `install --claude` symlinks this repo to `.claude/skills/hmstack`, which claude code loads as a project plugin. `install --cursor` symlinks each skill into `.cursor/skills/`.
+`init` writes `.hmstack/config.json` in the current directory, including the palate and the principle profile. `install --claude` symlinks this repo to `.claude/skills/hmstack`, which claude code loads as a project plugin. `install --cursor` symlinks each skill into `.cursor/skills/`.
 
 add `--global` to install for your user instead of the current repo. cursor rejects a symlink under `~/.cursor/plugins/local` when the target sits outside that folder, so `install --cursor --global` copies the plugin there. reload the window after a global cursor install.
 
@@ -60,7 +60,7 @@ set one in `.hmstack/config.json`. a palate narrows the laws. it does not waive 
 
 ## laws
 
-[TASTE.md](TASTE.md) is the bar. skills are the procedure. palates are the seasoning. if a skill and a palate disagree, `TASTE.md` wins.
+[PHILOSOPHY.md](PHILOSOPHY.md) is why. [TASTE.md](TASTE.md) is the visual bar. [ANTI.md](ANTI.md) is the diff bar. `principles/` are the rules a task cites. `patterns/` say when a monolith, a one-page design, or an external call applies. skills are the procedure. palates are the seasoning. if a skill and a palate disagree, `TASTE.md` wins. if a palate and a principle disagree, the principle wins.
 
 ## license
 
